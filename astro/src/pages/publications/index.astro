@@ -89,6 +89,18 @@ const typeLabel: Record<string, string> = {
           const imgFile = pub.data.image_large ?? pub.data.image;
           const imgSrc = imgFile ? `/publication-images/${imgFile}` : PLACEHOLDER_IMAGE;
           const pubType = (pub.data.type ?? 'paper').trim();
+          const doi = pub.data.bib?.doi;
+          // The ↗ arrow goes to the first external link available, in this order.
+          const externalLinks: [string | undefined, string][] = [
+            [doi ? `http://dx.doi.org/${doi}` : undefined, 'Publisher page'],
+            [pub.data.publisherURL, 'Publisher page'],
+            [pub.data.preprint_server, 'Preprint'],
+            [pub.data.pdf, 'PDF'],
+            [pub.data['external-project'], 'Project site'],
+            [pub.data.code, 'Source code'],
+            [pub.data.supplement, 'Supplement'],
+          ];
+          const external = externalLinks.find(([href]) => isUrl(href));
           const authorKeys = (pub.data.authors ?? [])
             .map(a => a.toLowerCase())
             .filter(k => keyToSurname[k]);
@@ -115,8 +127,8 @@ const typeLabel: Record<string, string> = {
               </div>
               <div class="pub-actions">
                 <a class="pub-detail-link" href={`/publications/${pub.id}`}>Details</a>
-                {isUrl(pub.data.publisherURL) && (
-                  <a class="pub-external" href={pub.data.publisherURL} target="_blank" rel="noopener">↗</a>
+                {external && (
+                  <a class="pub-external" href={external[0]} target="_blank" rel="noopener" aria-label={external[1]} title={external[1]}>↗</a>
                 )}
               </div>
             </li>

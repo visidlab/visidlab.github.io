@@ -35,6 +35,9 @@ for (const person of allPeople) {
 
 const venue = d.bib?.journal || d.bib?.booktitle || d.bib?.publisher || d['journal-short'] || '';
 const doi = d.bib?.doi;
+const doiUrl = doi ? `http://dx.doi.org/${doi}` : undefined;
+// "Publisher page" uses the DOI; publisherURL is only a fallback for items without one.
+const publisherHref = doiUrl ?? (isUrl(d.publisherURL) ? d.publisherURL : undefined);
 const pages = d.bib?.pages;
 const volume = d.bib?.volume;
 const number = d.bib?.number;
@@ -103,7 +106,7 @@ const pubType = (d.type ?? 'paper').trim();
                     {venue && <em>{venue}</em>}
                     {volume && `, ${volume}`}{number && `(${number})`}
                     {pages && `, pp. ${pages}`}
-                    {doi && <span>, <a href={`http://dx.doi.org/${doi}`}>doi:{doi}</a></span>}
+                    {doi && <span>, <a href={doiUrl}>doi:{doi}</a></span>}
                     {d.year && `, ${d.year}`}.
                   </span>
                 )}
@@ -120,8 +123,8 @@ const pubType = (d.type ?? 'paper').trim();
             <ul class="resource-list">
               {isUrl(d.preprint_server) && <li><a class="resource-primary" href={d.preprint_server} target="_blank" rel="noopener">Preprint (open access) ↗</a></li>}
               {isUrl(d.pdf) && <li><a class="resource-primary" href={d.pdf} target="_blank" rel="noopener">PDF ↗</a></li>}
-              {(doi || isUrl(d.publisherURL)) && (
-                <li><a href={doi ? `http://dx.doi.org/${doi}` : d.publisherURL!} target="_blank" rel="noopener">Publisher page ↗</a></li>
+              {publisherHref && (
+                <li><a href={publisherHref} target="_blank" rel="noopener">Publisher page ↗</a></li>
               )}
               {isUrl(d.code) && <li><a href={d.code} target="_blank" rel="noopener">Source code ↗</a></li>}
               {isUrl(d.supplement) && <li><a href={d.supplement} target="_blank" rel="noopener">Supplement ↗</a></li>}
@@ -135,7 +138,7 @@ const pubType = (d.type ?? 'paper').trim();
                 <dt>Year</dt><dd>{d.year}</dd>
                 <dt>Type</dt><dd>{typeLabel[pubType] ?? pubType}</dd>
                 {venue && <><dt>Venue</dt><dd>{venue}</dd></>}
-                {doi && <><dt>DOI</dt><dd><a href={`http://dx.doi.org/${doi}`}>{doi}</a></dd></>}
+                {doi && <><dt>DOI</dt><dd><a href={doiUrl}>{doi}</a></dd></>}
               </dl>
             </section>
           )}

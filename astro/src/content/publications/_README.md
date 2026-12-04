@@ -52,7 +52,7 @@ bib:
   pages: 1-12
   month: April
 
-publisherURL: https://doi.org/10.1145/xxxxxxx.xxxxxxx
+publisherURL:
 preprint_server: https://arxiv.org/abs/xxxx.xxxxx
 code: https://github.com/viscollective/yourrepo
 
@@ -78,7 +78,7 @@ abstract: "<p>Write your abstract here as a single HTML paragraph. You can use <
 | `year` | No | Publication year as a number (no quotes) |
 | `bibentry` | No | BibTeX entry type: `article`, `inproceedings`, `phdthesis`, etc. |
 | `bib` | No | BibTeX fields — fill in what you know, leave the rest blank |
-| `publisherURL` | No | Link to the paper on the publisher's site (DOI link preferred) |
+| `publisherURL` | No | See "DOI vs. publisher page" below |
 | `abstract` | No | Full abstract wrapped in `<p>` tags, as a quoted string |
 
 ### Link fields (shown in the Resources sidebar)
@@ -89,10 +89,17 @@ abstract: "<p>Write your abstract here as a single HTML paragraph. You can use <
 |---|---|
 | `preprint_server` | Link to a preprint (arXiv, OSF, etc.). Shown prominently as "Preprint (open access)" |
 | `pdf` | Direct link to a PDF hosted elsewhere (not in this repo) |
-| `publisherURL` | Publisher or DOI page. Shown as "Publisher page" |
+| `publisherURL` | Web page for publications **without a DOI**. Shown as "Publisher page" — see below |
 | `code` | GitHub or other repository link. Shown as "Source code" |
 | `supplement` | Link to supplementary materials |
 | `external-project` | Link to a dedicated project site |
+
+### DOI vs. publisher page
+
+- **If the publication has a DOI**, put it in `bib.doi` — just the DOI itself, e.g. `10.1145/3772318.3791501`, with no `https://doi.org/` in front — and leave `publisherURL` blank. The site builds the "Publisher page" link from the DOI.
+- **Only if there is no DOI** (e.g. an abstract, poster, or workshop paper on an event website), put that web page in `publisherURL`.
+
+If both are filled in, the DOI is used and `publisherURL` is ignored.
 
 Leave any unused link fields out of the file entirely (blank, e.g. `publisherURL:` with nothing after the colon). **Never type placeholder text like "coming soon" or "TBD" into a link field** — the site only recognizes real `http(s)://` links, so anything else is ignored and simply won't show a link. There's no need to "reserve" a resource row; it appears automatically once you add the real URL.
 
