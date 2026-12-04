@@ -6,7 +6,7 @@ type: paper
 order: 2026-10
 
 shortname: "It Seems Like Such a Simple Thing: Challenges and Opportunities for Giving Credit in Science Museums"
-image: 2026_vis_credit.png
+image: 2026_vis_credit.jpg
 image_large: 
 
 authors:

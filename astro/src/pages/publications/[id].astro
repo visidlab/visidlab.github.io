@@ -79,9 +79,9 @@ const pubType = (d.type ?? 'paper').trim();
             )}
           </header>
 
-          {(d.image_large ?? d.image) && (
+          {d.image_large && (
             <div class="pub-image-wrap">
-              <img class="pub-image" src={`/publication-images/${d.image_large ?? d.image}`}
+              <img class="pub-image" src={`/publication-images/${d.image_large}`}
                 alt={d.shortname ?? d.title} loading="eager" />
             </div>
           )}
